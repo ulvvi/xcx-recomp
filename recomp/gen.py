@@ -59,6 +59,7 @@ import battle_results  # noqa: E402
 import battle_spoils  # noqa: E402
 import field  # noqa: E402
 import battle_music  # noqa: E402
+import skell_music  # noqa: E402
 import dev_warp  # noqa: E402
 import grass_empty  # noqa: E402
 import render_lists  # noqa: E402
@@ -273,6 +274,7 @@ class Emitter:
         self.battle_spoils = battle_spoils.verified(mod)
         self.field = field.verified(mod)
         self.battle_music = battle_music.verified(mod)
+        self.skell_music = skell_music.verified(mod)
         self.appendage = appendage.verified(mod)
         self.save_pages = save_pages.verified(mod)
         self.file_cancel = file_cancel.verified(mod)
@@ -520,6 +522,8 @@ class Emitter:
                 raise ValueError(f'field hooks: hook site {entry:#x} is in a function with an unresolved jump')
             if self.battle_music and battle_music.entry(mod, entry):
                 raise ValueError(f'Battle music: hook site {entry:#x} is in a function with an unresolved jump')
+            if self.skell_music and skell_music.entry(mod, entry):
+                raise ValueError(f'Skell music: hook site {entry:#x} is in a function with an unresolved jump')
             if self.file_cancel and file_cancel.entry(mod, entry):
                 raise ValueError(f'File cancel: hook site {entry:#x} is in a function with an unresolved jump')
             if self.load_menu and load_menu.entry(mod, entry):
@@ -564,6 +568,8 @@ class Emitter:
             if self.field and (hook := field.entry(mod, entry)):
                 out.append('    ' + hook)
             if self.battle_music and (hook := battle_music.entry(mod, entry)):
+                out.append('    ' + hook)
+            if self.skell_music and (hook := skell_music.entry(mod, entry)):
                 out.append('    ' + hook)
             if self.appendage and (hook := appendage.entry(mod, entry)):
                 out.append('    ' + hook)

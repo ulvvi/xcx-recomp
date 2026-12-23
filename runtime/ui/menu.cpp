@@ -1090,6 +1090,12 @@ static void tab_sound(float scale) {
     static const char *const od_values[] = {"original", "battle_track"};
     const char *od_names[] = {menu_text(UI_MENU_DAY_ORIGINAL), menu_text(UI_MENU_OVERDRIVE_MUSIC_KEEP)};
     opt_choice_list("XCX_OVERDRIVE_MUSIC", UI_MENU_OVERDRIVE_MUSIC, od_values, od_names, 2, UI_MENU_OVERDRIVE_MUSIC_DESC);
+    static const char *const ty_values[] = {"original", "tyrant_track"};
+    const char *ty_names[] = {menu_text(UI_MENU_DAY_ORIGINAL), menu_text(UI_MENU_TYRANT_MUSIC_KEEP)};
+    opt_choice_list("XCX_TYRANT_MUSIC", UI_MENU_TYRANT_MUSIC, ty_values, ty_names, 2, UI_MENU_TYRANT_MUSIC_DESC);
+    static const char *const sf_values[] = {"original", "keep_area"};
+    const char *sf_names[] = {menu_text(UI_MENU_DAY_ORIGINAL), menu_text(UI_MENU_SKELL_FLIGHT_MUSIC_KEEP)};
+    opt_choice_list("XCX_SKELL_FLIGHT_MUSIC", UI_MENU_SKELL_FLIGHT_MUSIC, sf_values, sf_names, 2, UI_MENU_SKELL_FLIGHT_MUSIC_DESC);
     opt_end();
 }
 
