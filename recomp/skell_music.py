@@ -1,4 +1,4 @@
-"""Verified XCX DE 2.0.0 site for Skell flight music (runtime/flight_music.c, XCX_FLIGHT_MUSIC).
+"""Verified XCX DE 2.0.0 site for Skell flight music (runtime/skell_music.c, XCX_SKELL_FLIGHT_MUSIC).
 
 One entry hook on the function that updates the battle director's Skell flight track (main+0xe0ad4; x0 the battle
 director, w1 flying 0/1). When disabled, clearing w1 causes it to clear the flight track buffer (+0x1d8/+0x258) and
